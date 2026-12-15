@@ -7,6 +7,7 @@ load_dotenv()
 MONGO_URI = os.getenv("MONGO_URI", "")
 use_mongo = False
 logs_collection = None
+stats_collection = None
 
 if MONGO_URI and MONGO_URI != "your_mongodb_connection_string_here":
     try:
@@ -15,12 +16,19 @@ if MONGO_URI and MONGO_URI != "your_mongodb_connection_string_here":
         client.admin.command("ping")
         db = client["neuroshift"]
         logs_collection = db["behavioral_logs"]
+        stats_collection = db["user_stats"]
         use_mongo = True
         print("Connected to MongoDB successfully.")
     except Exception as e:
         print(f"MongoDB unavailable, using in-memory store: {e}")
 
-# Pre-seeded realistic logs so trigger charts & AI recommendations work immediately
+MEMORY_STATS = {
+    "streak_count": 3,
+    "completed_habits": [
+        {"title": "Physical Friction Barrier", "completed_at": datetime.utcnow().isoformat()}
+    ]
+}
+
 MEMORY_LOGS = [
     {
         "id": "seed-1",

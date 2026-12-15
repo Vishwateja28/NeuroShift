@@ -22,3 +22,13 @@ export async function fetchInsights(feedback = "") {
   if (!res.ok) throw new Error("Failed to fetch behavioral insights");
   return res.json();
 }
+
+export async function completeMicroHabit(habitTitle) {
+  const res = await fetch(`${API_BASE}/api/insights/complete`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ habit_title: habitTitle }),
+  });
+  if (!res.ok) throw new Error("Failed to record habit completion");
+  return res.json();
+}

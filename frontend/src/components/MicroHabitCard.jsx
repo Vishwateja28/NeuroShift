@@ -1,6 +1,15 @@
-import { Sparkles, RefreshCw } from "lucide-react";
+import { useState } from "react";
+import { Sparkles, RefreshCw, CheckCircle2 } from "lucide-react";
 
-export default function MicroHabitCard({ habits, onCalibrate, loading }) {
+export default function MicroHabitCard({ habits, onCalibrate, onCompleteHabit, loading }) {
+  const [completedIdx, setCompletedIdx] = useState(null);
+
+  const handleComplete = async (habit, idx) => {
+    setCompletedIdx(idx);
+    await onCompleteHabit(habit.title);
+    setTimeout(() => setCompletedIdx(null), 1200);
+  };
+
   return (
     <div className="card habits-card">
       <div className="habits-header">
@@ -32,16 +41,27 @@ export default function MicroHabitCard({ habits, onCalibrate, loading }) {
       </div>
 
       <div className="habit-stack">
-        {habits.map((h, idx) => (
-          <div key={idx} className="habit-item">
-            <div className="habit-top">
-              <strong>{h.title}</strong>
-              <span className="mechanism-tag">{h.mechanism}</span>
+        {habits.map((h, idx) => {
+          const isDone = completedIdx === idx;
+          return (
+            <div key={idx} className={`habit-item ${isDone ? "habit-done" : ""}`}>
+              <div className="habit-top">
+                <strong>{h.title}</strong>
+                <span className="mechanism-tag">{h.mechanism}</span>
+              </div>
+              <p className="anchor-text"><strong>Cue Anchor:</strong> {h.trigger_anchor}</p>
+              <p className="action-text">{h.two_minute_action}</p>
+              <button
+                className="complete-btn"
+                disabled={isDone}
+                onClick={() => handleComplete(h, idx)}
+              >
+                <CheckCircle2 size={14} />
+                {isDone ? "Neural Shift Recorded! +1" : "Complete 2-Min Shift"}
+              </button>
             </div>
-            <p className="anchor-text"><strong>Cue Anchor:</strong> {h.trigger_anchor}</p>
-            <p className="action-text">{h.two_minute_action}</p>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

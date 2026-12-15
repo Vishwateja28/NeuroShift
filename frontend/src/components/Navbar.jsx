@@ -1,6 +1,6 @@
-import { Brain, Activity } from "lucide-react";
+import { Brain, Activity, Flame } from "lucide-react";
 
-export default function Navbar({ totalLogs }) {
+export default function Navbar({ totalLogs, streakCount }) {
   return (
     <header className="navbar">
       <div className="nav-brand">
@@ -12,9 +12,15 @@ export default function Navbar({ totalLogs }) {
           <span className="subtitle">Behavioural Intelligence &amp; Habit Transformation</span>
         </div>
       </div>
-      <div className="nav-status">
-        <Activity size={16} />
-        <span>{totalLogs} Patterns Analyzed</span>
+      <div className="nav-badges">
+        <div className="nav-streak">
+          <Flame size={16} />
+          <span>{streakCount} Shifts Completed</span>
+        </div>
+        <div className="nav-status">
+          <Activity size={16} />
+          <span>{totalLogs} Patterns Analyzed</span>
+        </div>
       </div>
     </header>
   );

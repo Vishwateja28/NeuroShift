@@ -325,3 +325,48 @@ select:focus {
     grid-template-columns: 1fr;
   }
 }
+.nav-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.nav-streak {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  font-weight: 600;
+}
+
+.complete-btn {
+  margin-top: 0.3rem;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.complete-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.habit-done {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.08);
+}
