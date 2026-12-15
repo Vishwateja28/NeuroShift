@@ -1,0 +1,14 @@
+# Python & Virtual Environment
+venv/
+__pycache__/
+*.py[cod]
+.env
+
+# Node & Vite Frontend
+node_modules/
+dist/
+.env.local
+
+# OS & Editor
+.DS_Store
+.vscode/
