@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routes import logs, insights
+from app.routes import logs, insights, auth
 
 app = FastAPI(
     title="NeuroShift API",
@@ -16,6 +16,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router)
 app.include_router(logs.router)
 app.include_router(insights.router)
 
